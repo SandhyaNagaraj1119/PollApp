@@ -1,0 +1,29 @@
+# class PollViewSet(viewsets.ModelViewSet):
+#     queryset = Poll.objects.all()
+#     serializer_class = PollSerializer
+#     permission_classes = [permissions.IsAuthenticated]
+
+#     def perform_create(self, serializer):
+        
+#         serializer.save(created_by=self.request.user)
+
+#     def create(self, request):
+       
+#         if not request.user.is_authenticated:
+#             return Response({"detail": "Authentication credentials were not provided."}, status=status.HTTP_401_UNAUTHORIZED)
+
+#         return super().create(request)
+
+#     def destroy(self, request):
+    
+#         poll = self.get_object()
+#         if poll.created_by == request.user or request.user.is_superuser:
+#             return super().destroy(request)
+#         return Response({'error': 'You do not have permission to delete this poll.'}, status=status.HTTP_403_FORBIDDEN)
+
+#     def update(self, request):
+        
+#         poll = self.get_object()
+#         if poll.created_by == request.user or request.user.is_superuser:
+#             return super().update(request)
+#         return Response({'error': 'You do not have permission to edit this poll.'}, status=status.HTTP_403_FORBIDDEN)
